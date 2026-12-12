@@ -1,0 +1,56 @@
+TWIST V9
+========
+
+Cette archive contient uniquement TWIST V9. Les anciennes versions V6 et V7 ne sont pas incluses.
+
+LES DEUX MODES
+--------------
+1. Sur place
+   Le tirage se fait sur l'appareil. Chaque participant découvre son résultat à son tour,
+   puis le résultat est verrouillé lorsque la fenêtre est fermée.
+
+2. Avec e-mail
+   Les participants saisissent leur prénom et leur adresse e-mail. L'organisateur choisit
+   son prénom, puis TWIST crée un lien personnel par participant. L'organisateur reçoit
+   son propre résultat sur l'écran de préparation. Pour les autres participants, il peut
+   préparer un message dans Gmail contenant uniquement le lien personnel. Le destinataire
+   du cadeau n'est révélé que lorsque le participant ouvre ce lien.
+
+CONFIGURATION REQUISE POUR « AVEC E-MAIL »
+-----------------------------------------
+Le mode e-mail utilise Supabase pour stocker les résultats et valider les liens personnels.
+Le site statique seul ne suffit pas.
+
+Dans le projet Supabase utilisé pour TWIST :
+- Exécuter `supabase/twist-v9-schema.sql` dans l'éditeur SQL.
+- Déployer la fonction `supabase/functions/twist-blind-draw/`.
+- Configurer les secrets de la fonction :
+  `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `TWIST_ORGANIZER_TOKEN`.
+- Vérifier que `supabase/config.toml` conserve `verify_jwt = false` pour cette fonction.
+- Publier ensuite le contenu du dossier `TWIST_V9` sur Netlify ou un hébergement HTTPS.
+
+La clé publique Supabase utilisée dans `js/app.js` est destinée au navigateur.
+La clé `SUPABASE_SERVICE_ROLE_KEY` doit rester uniquement dans les secrets serveur.
+Cette archive ne déploie rien et ne modifie aucun projet Supabase.
+
+UTILISATION DU MODE E-MAIL
+--------------------------
+- Choisir « Avec e-mail ».
+- Ajouter le prénom et l'adresse e-mail de chaque participant.
+- Choisir le prénom de l'organisateur.
+- Ajouter les restrictions éventuelles puis lancer le tirage.
+- Le résultat de l'organisateur apparaît sur la page de préparation.
+- Pour chaque autre personne, cliquer sur « Préparer dans Gmail ».
+- Vérifier le message prérempli puis l'envoyer depuis Gmail.
+
+Les liens sont personnels et expirent après 30 jours. L'organisateur voit les liens sur
+l'écran de préparation afin de les envoyer. Il pourrait techniquement ouvrir les liens
+des autres : il faut donc les envoyer uniquement aux personnes indiquées. Préparer les
+messages avant de quitter la page, car les liens ne sont pas récupérables depuis l'écran
+une fois la session fermée.
+
+IMPORTANT
+---------
+Le mode « Sur place » fonctionne localement. Le mode « Avec e-mail » ne fonctionnera
+qu'après configuration et déploiement de la table et de la fonction Supabase décrites
+ci-dessus. Aucun déploiement en ligne n'est effectué par la création de cette archive.
